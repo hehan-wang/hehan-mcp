@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hehan-mcp"
+version = "0.1.0"
+description = "Read-only MCP tools for Hehan's public writing and agent task handoffs"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = ["mcp==1.29.0", "pydantic>=2.11,<3"]
+
+[project.scripts]
+hehan-mcp = "hehan_mcp.server:main"
+hehan-mcp-demo = "hehan_mcp.demo:main"
+
+[tool.setuptools]
+packages = ["hehan_mcp"]
+
+[tool.setuptools.package-data]
+hehan_mcp = ["sources.json"]

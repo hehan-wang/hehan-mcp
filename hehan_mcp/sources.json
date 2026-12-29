@@ -1,0 +1,38 @@
+[
+  {
+    "id": "about",
+    "title": "鹤涵使用说明书",
+    "date": "2026-12-29",
+    "url": "https://hehanwang.com/about",
+    "section": "我是谁 / 关注方向",
+    "summary": "鹤涵是程序员出身的 AI 创业者，关注大模型 API、AI 基础设施与 Agent 的业务应用。他的个人介绍列出了 APIPRO、UniRouter 和斑码 AI。",
+    "keywords": ["鹤涵是谁", "谁是鹤涵", "介绍鹤涵", "鹤涵做什么", "鹤涵在做什么", "鹤涵的产品", "个人介绍", "关于我", "使用说明书", "APIPRO", "UniRouter", "斑码", "AI 基础设施", "AI创业", "大模型API", "hehan", "who is hehan"]
+  },
+  {
+    "id": "wenxin",
+    "title": "用文心一言搭建数字分身！",
+    "date": "2023-10-14",
+    "url": "https://hehanwang.com/article/wenxin",
+    "section": "四、基于 ERNIE-Bot 构建数字分身",
+    "summary": "这篇旧文用 FastGPT 管理文章知识库，接入 OneAPI 和 ERNIE-Bot，演示通过向量检索回答有关作者的问题。它记录的是 2023 年的做法。",
+    "keywords": ["数字分身", "AI分身", "数字人", "文心一言", "FastGPT", "OneAPI", "ERNIE-Bot", "2023年分身", "文章知识库", "digital twin"]
+  },
+  {
+    "id": "llm-cvp",
+    "title": "向量检索构建智能知识库：实战与进阶",
+    "date": "2023-10-02",
+    "url": "https://hehanwang.com/article/llm-cvp",
+    "section": "四、召回效果优化",
+    "summary": "围绕知识库怎样找回相关段落，分开讨论索引与查询。文章举例说明固定字数切分可能截断语义，用标题保留片段上下文。",
+    "keywords": ["向量检索", "召回", "知识库", "文档分段", "分块", "切分", "检索优化", "RAG", "embedding", "CVP"]
+  },
+  {
+    "id": "organization",
+    "title": "AI时代的超级组织：从岗位到任务",
+    "date": "2026-12-28",
+    "url": "https://hehanwang.com/article/ai-super-organization-2026",
+    "section": "01 从岗位到任务 / 03 责任与权限 / 05 从一个小实验开始",
+    "summary": "在安排人与 AI 分工前，先约定任务目标、输入、交付物、验收标准和负责人。试行前还要说明何时停止或回退，并由人核验关键结论。",
+    "keywords": ["超级组织", "岗位到任务", "任务交接", "交给Agent", "交给AI", "任务验收", "验收标准", "负责人", "人机协作", "授权边界", "责任与权限", "任务拆解", "任务卡", "handoff"]
+  }
+]

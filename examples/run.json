@@ -1,0 +1,206 @@
+{
+  "server": "hehan-mcp",
+  "protocol": "2025-11-25",
+  "tools": [
+    "search_hehan_articles",
+    "review_agent_task",
+    "check_hehan_links"
+  ],
+  "calls": [
+    {
+      "case": "identity",
+      "tool": "search_hehan_articles",
+      "arguments": {
+        "query": "鹤涵是谁？"
+      },
+      "result": {
+        "matches": [
+          {
+            "id": "about",
+            "title": "鹤涵使用说明书",
+            "date": "2026-12-29",
+            "url": "https://hehanwang.com/about",
+            "section": "我是谁 / 关注方向",
+            "summary": "鹤涵是程序员出身的 AI 创业者，关注大模型 API、AI 基础设施与 Agent 的业务应用。他的个人介绍列出了 APIPRO、UniRouter 和斑码 AI。"
+          }
+        ],
+        "note": "结果是公开页面的编写摘要，请按链接核实原文。"
+      }
+    },
+    {
+      "case": "history",
+      "tool": "search_hehan_articles",
+      "arguments": {
+        "query": "三年前怎么搭建数字分身？"
+      },
+      "result": {
+        "matches": [
+          {
+            "id": "wenxin",
+            "title": "用文心一言搭建数字分身！",
+            "date": "2023-10-14",
+            "url": "https://hehanwang.com/article/wenxin",
+            "section": "四、基于 ERNIE-Bot 构建数字分身",
+            "summary": "这篇旧文用 FastGPT 管理文章知识库，接入 OneAPI 和 ERNIE-Bot，演示通过向量检索回答有关作者的问题。它记录的是 2023 年的做法。"
+          }
+        ],
+        "note": "结果是公开页面的编写摘要，请按链接核实原文。"
+      }
+    },
+    {
+      "case": "method",
+      "tool": "search_hehan_articles",
+      "arguments": {
+        "query": "从岗位到任务"
+      },
+      "result": {
+        "matches": [
+          {
+            "id": "organization",
+            "title": "AI时代的超级组织：从岗位到任务",
+            "date": "2026-12-28",
+            "url": "https://hehanwang.com/article/ai-super-organization-2026",
+            "section": "01 从岗位到任务 / 03 责任与权限 / 05 从一个小实验开始",
+            "summary": "在安排人与 AI 分工前，先约定任务目标、输入、交付物、验收标准和负责人。试行前还要说明何时停止或回退，并由人核验关键结论。"
+          }
+        ],
+        "note": "结果是公开页面的编写摘要，请按链接核实原文。"
+      }
+    },
+    {
+      "case": "no_match",
+      "tool": "search_hehan_articles",
+      "arguments": {
+        "query": "鹤涵的客户名单"
+      },
+      "result": {
+        "matches": [],
+        "note": "这份本地索引未命中。请勿据此推测鹤涵的观点或私人信息。"
+      }
+    },
+    {
+      "case": "goal_only",
+      "tool": "review_agent_task",
+      "arguments": {
+        "task": {
+          "goal": "把三年前的数字分身与这次 MCP 实践写成一篇公众号文章",
+          "effect": "draft"
+        }
+      },
+      "result": {
+        "decision": "clarify",
+        "missing": [
+          {
+            "field": "inputs",
+            "question": "可以使用哪些材料？哪些数据不能交给 AI？"
+          },
+          {
+            "field": "deliverable",
+            "question": "最终交什么，交给谁？"
+          },
+          {
+            "field": "acceptance",
+            "question": "验收人能按什么条件判断交付物合格？"
+          },
+          {
+            "field": "owner",
+            "question": "谁负责最终验收？"
+          },
+          {
+            "field": "stop_when",
+            "question": "遇到什么情况要停止并交还给人？"
+          }
+        ],
+        "next_step": "向委托人确认缺项后再检查，未明确的内容不要代填。",
+        "limit": "仅检查字段、常见占位词和声明的动作，无法验证填报真实性、文字质量或实际授权。",
+        "source": "https://hehanwang.com/article/ai-super-organization-2026"
+      }
+    },
+    {
+      "case": "brief",
+      "tool": "review_agent_task",
+      "arguments": {
+        "task": {
+          "goal": "把三年前的数字分身与这次 MCP 实践写成一篇公众号文章",
+          "inputs": "公开博客原文、本次本地工具调用结果。排除私聊、客户资料和内部数据。",
+          "deliverable": "一份给鹤涵审阅的中文 Markdown 草稿",
+          "owner": "鹤涵",
+          "acceptance": "旧文有可点击的出处，至少一个调用可以复现，交代失败案例和上线范围。",
+          "stop_when": "找不到出处、实测不符或涉及未公开信息时暂停。",
+          "effect": "draft"
+        }
+      },
+      "result": {
+        "decision": "draft_only",
+        "missing": [],
+        "next_step": "可先起草，由负责人按标准验收。不得据此发布或改动外部数据。",
+        "limit": "仅检查字段、常见占位词和声明的动作，无法验证填报真实性、文字质量或实际授权。",
+        "source": "https://hehanwang.com/article/ai-super-organization-2026"
+      }
+    },
+    {
+      "case": "publish",
+      "tool": "review_agent_task",
+      "arguments": {
+        "task": {
+          "goal": "把三年前的数字分身与这次 MCP 实践写成一篇公众号文章",
+          "inputs": "公开博客原文、本次本地工具调用结果。排除私聊、客户资料和内部数据。",
+          "deliverable": "一份给鹤涵审阅的中文 Markdown 草稿",
+          "owner": "鹤涵",
+          "acceptance": "旧文有可点击的出处，至少一个调用可以复现，交代失败案例和上线范围。",
+          "stop_when": "找不到出处、实测不符或涉及未公开信息时暂停。",
+          "effect": "publish"
+        }
+      },
+      "result": {
+        "decision": "human_review",
+        "missing": [],
+        "next_step": "如有缺项，先补齐。外部操作须交负责人单独确认。本工具不执行操作，也不授予权限。",
+        "limit": "仅检查字段、常见占位词和声明的动作，无法验证填报真实性、文字质量或实际授权。",
+        "source": "https://hehanwang.com/article/ai-super-organization-2026"
+      }
+    },
+    {
+      "case": "swapped",
+      "tool": "check_hehan_links",
+      "arguments": {
+        "markdown": "[用文心一言搭建数字分身！](https://hehanwang.com/article/ai-super-organization-2026)\n[AI时代的超级组织：从岗位到任务](https://hehanwang.com/article/wenxin)"
+      },
+      "result": {
+        "status": "needs_review",
+        "checked": 2,
+        "matched_ids": [],
+        "findings": [
+          {
+            "line": 1,
+            "kind": "wrong_target",
+            "expected_url": "https://hehanwang.com/article/wenxin"
+          },
+          {
+            "line": 2,
+            "kind": "wrong_target",
+            "expected_url": "https://hehanwang.com/article/ai-super-organization-2026"
+          }
+        ],
+        "scope": "仅对照本地索引检查行内 Markdown 链接的标题和地址。未联网，也未核验正文观点。"
+      }
+    },
+    {
+      "case": "corrected",
+      "tool": "check_hehan_links",
+      "arguments": {
+        "markdown": "[用文心一言搭建数字分身！](https://hehanwang.com/article/wenxin)\n[AI时代的超级组织：从岗位到任务](https://hehanwang.com/article/ai-super-organization-2026)"
+      },
+      "result": {
+        "status": "consistent",
+        "checked": 2,
+        "matched_ids": [
+          "wenxin",
+          "organization"
+        ],
+        "findings": [],
+        "scope": "仅对照本地索引检查行内 Markdown 链接的标题和地址。未联网，也未核验正文观点。"
+      }
+    }
+  ]
+}
