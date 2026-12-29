@@ -21,10 +21,13 @@
             "date": "2026-12-29",
             "url": "https://hehanwang.com/about",
             "section": "我是谁 / 关注方向",
-            "summary": "鹤涵是程序员出身的 AI 创业者，关注大模型 API、AI 基础设施与 Agent 的业务应用。他的个人介绍列出了 APIPRO、UniRouter 和斑码 AI。"
+            "summary": "鹤涵是程序员出身的 AI 创业者，关注大模型 API、AI 基础设施与 Agent 的业务应用。他的个人介绍列出了 APIPRO、UniRouter 和斑码 AI。",
+            "tags": []
           }
         ],
-        "note": "结果是公开页面的编写摘要，请按链接核实原文。"
+        "note": "仅检索标题、主题、标签和整理摘要。请打开原文核实细节，历史文章不代表现状。",
+        "mode": "snapshot",
+        "total": 1
       }
     },
     {
@@ -41,10 +44,41 @@
             "date": "2023-10-14",
             "url": "https://hehanwang.com/article/wenxin",
             "section": "四、基于 ERNIE-Bot 构建数字分身",
-            "summary": "这篇旧文用 FastGPT 管理文章知识库，接入 OneAPI 和 ERNIE-Bot，演示通过向量检索回答有关作者的问题。它记录的是 2023 年的做法。"
+            "summary": "这篇旧文用 FastGPT 管理文章知识库，接入 OneAPI 和 ERNIE-Bot，演示通过向量检索回答有关作者的问题。它记录的是 2023 年的做法。",
+            "tags": [
+              "公众号",
+              "AIGC",
+              "ChatGPT"
+            ]
+          },
+          {
+            "id": "ai-prompt-day3",
+            "title": "AI提示词-day3",
+            "date": "2023-09-14",
+            "url": "https://hehanwang.com/article/ai-prompt-day3",
+            "section": "文章",
+            "summary": "飞书知识库数字分身与 Midjourney 提示词。",
+            "tags": [
+              "破局",
+              "AI提示词"
+            ]
+          },
+          {
+            "id": "ai-mp-day1",
+            "title": "AI公众号-day1",
+            "date": "2023-09-12",
+            "url": "https://hehanwang.com/article/ai-mp-day1",
+            "section": "文章",
+            "summary": "尝试用 Embedding 和提示词做一个辅助公众号写作的数字分身。",
+            "tags": [
+              "破局",
+              "AI公众号"
+            ]
           }
         ],
-        "note": "结果是公开页面的编写摘要，请按链接核实原文。"
+        "note": "仅检索标题、主题、标签和整理摘要。请打开原文核实细节，历史文章不代表现状。",
+        "mode": "snapshot",
+        "total": 5
       }
     },
     {
@@ -61,10 +95,26 @@
             "date": "2026-12-28",
             "url": "https://hehanwang.com/article/ai-super-organization-2026",
             "section": "01 从岗位到任务 / 03 责任与权限 / 05 从一个小实验开始",
-            "summary": "在安排人与 AI 分工前，先约定任务目标、输入、交付物、验收标准和负责人。试行前还要说明何时停止或回退，并由人核验关键结论。"
+            "summary": "在安排人与 AI 分工前，先约定任务目标、输入、交付物、验收标准和负责人。试行前还要说明何时停止或回退，并由人核验关键结论。",
+            "tags": [
+              "推荐"
+            ]
+          },
+          {
+            "id": "free-day4",
+            "title": "数字游民-day4",
+            "date": "2023-09-08",
+            "url": "https://hehanwang.com/article/free-day4",
+            "section": "文章",
+            "summary": "远程岗位投递和技术栈的选择。",
+            "tags": [
+              "生财航海"
+            ]
           }
         ],
-        "note": "结果是公开页面的编写摘要，请按链接核实原文。"
+        "note": "仅检索标题、主题、标签和整理摘要。请打开原文核实细节，历史文章不代表现状。",
+        "mode": "snapshot",
+        "total": 2
       }
     },
     {
@@ -75,7 +125,9 @@
       },
       "result": {
         "matches": [],
-        "note": "这份本地索引未命中。请勿据此推测鹤涵的观点或私人信息。"
+        "note": "未命中，请换关键词。不要据此推测作者观点或私人信息。",
+        "mode": "snapshot",
+        "total": 0
       }
     },
     {

@@ -1,80 +1,91 @@
-# 鹤涵的 MCP · hehan-mcp
+# 鹤涵的 Skills · Hehan MCP
 
-**让一篇旧文帮忙检查下一篇新稿。** 这是一个可在本机运行的只读 MCP 服务，使用标准输入输出（stdio）通信。它只读取随包提供的 4 份公开资料摘要，不读取个人笔记、公司文档或账号，也没有发布功能。
+**让你的 AI 找到鹤涵写过的原文。** 试着问它「鹤涵三年前为什么要写公众号？」第一条结果会带你回到 2023 年的[《数字游民-day13》](https://hehanwang.com/article/free-day13)。
 
-从 [2023 年的数字分身](https://hehanwang.com/article/wenxin) 到 [2026 年的任务交接方法](https://hehanwang.com/article/ai-super-organization-2026)，这次选择了一个可以自己验收的例子。把两篇文章的地址对调，检查器能否找出问题？[查看 9 次真实调用的输入和输出](examples/run.json)。
+[浏览文章目录](ARTICLES.md) · [直接在博客搜索](https://hehanwang.com/search) · [认识鹤涵](https://hehanwang.com/about)
 
-## 在终端试一次
+## 安装一个 Skill
 
-在项目根目录运行。需要 Python 3.11 或以上版本，以下为 macOS / Linux 命令。首次安装需下载依赖，之后运行工具无需联网或 API Key。
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install .
-.venv/bin/hehan-mcp-demo
-```
-
-命令会启动一个独立的 MCP 服务进程，由 Python MCP 客户端完成初始化、发现工具和调用。输出是一份 JSON 记录。只想检查自己的 Markdown 文件时，执行如下命令，将文件名换成实际路径。
+有 Node.js 和 Git 的读者可以在终端运行下面一行，按提示选择 Codex、Claude Code 等客户端。脚本只需 Python 3.9+，无需购买 API 或配置密钥。
 
 ```bash
-.venv/bin/hehan-mcp-demo --check article.md
+npx skills add hehan-wang/hehan-mcp --skill hehan-search
 ```
 
-客户端只在本机读取指定文件，发送正文给本地子进程。输出不包含稿件正文。命中且已检查的链接一致时退出码为 0，有疑点或未匹配时为 1。整个文件最多 50,000 字符，UTF-8 编码。
+打开新会话，输入「用 hehan-search 找三篇鹤涵写数字分身的文章，按时间列出原文链接」。找不到 Python 时，Agent 也可以读取随包附带的目录。
 
-## 接入 Codex CLI
-
-在已安装上面依赖的项目目录中执行一次。此步骤会修改当前用户的 Codex 配置，演示不依赖此步骤。
-
-```bash
-codex mcp add hehan -- "$PWD/.venv/bin/hehan-mcp"
-codex mcp list
-```
-
-新开会话，试着输入「用 hehan 查一下我在 2023 年怎么做数字分身，返回来源。如果查不到就明说」。其他支持 stdio 的客户端可把 command 设为上述可执行文件的绝对路径，参数留空。卸载配置可执行 `codex mcp remove hehan`。
-
-## 三个工具
-
-| 工具 | 输入 | 结果与局限 |
+| Skill | 适用问题 | 安装范围 |
 | --- | --- | --- |
-| `search_hehan_articles` | `query` 与可选的 `limit` | 以配置的关键词和标题检索本地摘要，附原文链接、日期和章节。查不到返回空列表，不做语义搜索。 |
-| `review_agent_task` | 一个 `task` 对象 | 检查字段、常见占位词与声明的动作。提示补充信息、仅起草或交给人。不能核实文字质量或批准执行。 |
-| `check_hehan_links` | `markdown` 字符串 | 对照索引检查标题与链接配对，给出行号和建议地址。不打开网页，无法判断页面存活或内容真实性。 |
+| [hehan-search](skills/hehan-search/SKILL.md) | 找文章、追溯观点、查技术实践和出处 | 按需安装，无需连接 MCP |
 
-### 一份任务单
+## 直接用 MCP
+
+已有上面的 Skill 就可以搜索。需要结构化工具调用时再选这种方式。安装 [uv](https://docs.astral.sh/uv/getting-started/installation/) 和 Git，选择一种客户端即可。
+
+**Codex CLI**
+
+```bash
+codex mcp add hehan -- uvx --from git+https://github.com/hehan-wang/hehan-mcp.git hehan-mcp
+```
+
+**Claude Code**
+
+```bash
+claude mcp add --transport stdio hehan -- uvx --from git+https://github.com/hehan-wang/hehan-mcp.git hehan-mcp
+```
+
+**Cursor** · [添加到 Cursor](https://cursor.com/install-mcp?name=hehan&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJnaXQraHR0cHM6Ly9naXRodWIuY29tL2hlaGFuLXdhbmcvaGVoYW4tbWNwLmdpdCIsImhlaGFuLW1jcCJdfQ%3D%3D)
+
+其他支持 stdio 的客户端可用下面这份 JSON。首次启动需要联网安装依赖。工具在本机运行，没有公开的远程 HTTP 端点。
 
 ```json
 {
-  "task": {
-    "goal": "复盘一次 MCP 实验",
-    "inputs": "公开博客和本地调用记录",
-    "deliverable": "交给作者的中文初稿",
-    "acceptance": "保留来源、失败案例和复现步骤",
-    "owner": "作者",
-    "stop_when": "找不到原文或实测不符",
-    "effect": "draft"
+  "mcpServers": {
+    "hehan": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/hehan-wang/hehan-mcp.git", "hehan-mcp"]
+    }
   }
 }
 ```
 
-只填已知信息。缺项或动作未知时得到 `clarify`。字段齐全且声明只起草时得到 `draft_only`。请求 `publish` 或 `change_data` 一律得到 `human_review`，同时报告缺项。状态只供参考，实际权限应在执行动作的系统中独立控制。规则是对公开文章的一种工程实现。
-
-### 一条错链
-
-```markdown
-[用文心一言搭建数字分身！](https://hehanwang.com/article/ai-super-organization-2026)
-```
-
-标题对应的预期地址是 `https://hehanwang.com/article/wenxin`，因此返回 `wrong_target`。已收录地址配了简称会提示 `unverified_label`，站内未收录的地址会提示 `unindexed_url`，都要人工判断。检查范围仅限简单的单行 `[标题](绝对网址)`，忽略常见代码块、图片和无关外链。引用式链接、嵌套括号、HTML 与微信编辑器转换后的内容不在范围内。
-
-## 数据和验证
-
-[索引](hehan_mcp/sources.json)只包含作者 3 篇文章和 1 页个人介绍的摘要、标签和来源，核对日期为 2026-12-29。文章用原发表日期，个人介绍用页面更新时间。新增时请只放可公开材料，确保 id、标题和地址唯一。修改索引后重新安装，并核对影响到的示例输出。
+## 在终端直接试用
 
 ```bash
+uvx --from git+https://github.com/hehan-wang/hehan-mcp.git hehan-search "为什么写公众号" --limit 1
+```
+
+也可[下载源码 ZIP](https://github.com/hehan-wang/hehan-mcp/archive/refs/heads/main.zip)，解压后在项目目录运行以下命令，无需安装任何 Python 第三方库。
+
+```bash
+python3 skills/hehan-search/scripts/search.py "数字分身" --year 2023
+python3 skills/hehan-search/scripts/search.py "DeepSeek 本地部署"
+python3 skills/hehan-search/scripts/search.py "最新" --refresh
+```
+
+## search_hehan_articles
+
+默认 MCP 只暴露这一项工具。输入示例与上面的 CLI 使用同一份实现。
+
+```json
+{"query": "视频模型", "year": 2024, "limit": 3, "refresh": false}
+```
+
+- `query` 必填，最长 200 字符。支持中文词组、英文技术名词、标题或「最新」。
+- `year` 可选，按页面标注的年份筛选。`limit` 默认 3，范围 1–10。
+- `refresh` 默认关闭。打开后，仅请求博客公开目录 /search，不上传检索词。新文章先按标题和标签检索，不覆盖文件。刷新失败会明确返回 `snapshot_fallback`。
+- `matches` 给出原文 URL、标题、日期、整理摘要和标签。`total` 为截断前的匹配数。空结果不代表作者从未讨论过此事。
+
+2026-12-29 核对了 [站点地图](https://hehanwang.com/sitemap.xml) 与公开页面。按网址去重，内置 **75 篇文章和 1 页作者介绍**。使用中文相邻字组合、关键词命中、标题加权和日期排序。检索对象是标题、主题、摘要和标签，不含全文、私人笔记或客户数据。作者介绍显示更新日，文章沿用原站发表日。历史价格、产品能力与活动以当时为准。
+
+## 开发与验证
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-测试会检查索引、字段校验、错链、无结果、异常输入恢复，并通过独立服务进程重放示例。案例与规则均可在仓库内审阅。工具本身不调用大模型；如果通过其他 AI 客户端使用，仍要注意该客户端会如何处理输入。请勿传入客户资料、密钥或未授权内容。
+MCP 需要 Python 3.11+。早期实验的任务交接和错链检查保留在 `hehan-mcp --full` 下，默认关闭。`hehan-mcp-demo` 演示完整模式，附[示例输入与结果](examples/run.json)。检查一份本地草稿可用 `hehan-mcp-demo --check article.md`。它只校对简单的 Markdown 标题与站内地址，不能验明事实或代替作者批准发布。
 
-[鹤涵的博客](https://hehanwang.com/) · [个人介绍](https://hehanwang.com/about) · [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)
+索引与检索实现都在 [hehan-search](skills/hehan-search/scripts/hehan_search) 内。每个新增 Skill 有独立目录、使用说明和可复现的例子。文中观点以[作者博客](https://hehanwang.com/)原文为准。

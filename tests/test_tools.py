@@ -33,7 +33,7 @@ class IndexTests(unittest.TestCase):
 
     def test_limit_and_empty(self):
         self.assertEqual(len(search("数字分身 超级组织", 1).matches), 1)
-        for query, limit in (("...", 2), ("数字分身", 6), ("数字分身", 0)):
+        for query, limit in (("...", 2), ("数字分身", 11), ("数字分身", 0)):
             with self.assertRaises(ValueError):
                 search(query, limit)
 
@@ -115,15 +115,15 @@ class WireTests(unittest.TestCase):
                 async with ClientSession(*streams) as session:
                     await session.initialize()
                     tools = (await session.list_tools()).tools
-                    self.assertEqual(len(tools), 3)
+                    self.assertEqual([tool.name for tool in tools], ["search_hehan_articles"])
                     for tool in tools:
                         self.assertTrue(tool.annotations.readOnlyHint)
-                        self.assertFalse(tool.annotations.openWorldHint)
+                        self.assertTrue(tool.annotations.openWorldHint)
                     failed = await session.call_tool("search_hehan_articles", {"query": "数字分身", "limit": 0})
                     self.assertTrue(failed.isError)
-                    ok = await session.call_tool("check_hehan_links", {"markdown": GOOD})
+                    ok = await session.call_tool("search_hehan_articles", {"query": "数字分身", "limit": 1})
                     self.assertFalse(ok.isError)
-                    self.assertEqual(ok.structuredContent["checked"], 2)
+                    self.assertEqual(ok.structuredContent["matches"][0]["id"], "wenxin")
 
 
 if __name__ == "__main__":

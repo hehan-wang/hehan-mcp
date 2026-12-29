@@ -1,12 +1,10 @@
-"""Deterministic, offline tools. No user-controlled file names or network access."""
+"""MCP result types and the optional handoff checklist."""
 
-import json
-import re
-import unicodedata
-from importlib.resources import files
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+import hehan_search
+from hehan_search import normalize
 
 
 class Source(BaseModel):
@@ -14,58 +12,26 @@ class Source(BaseModel):
     id: str
     title: str
     date: str
-    url: str = Field(pattern=r"^https://hehanwang\.com/(about|article/[a-z0-9-]+)$")
+    url: str = Field(pattern=r"^https://hehanwang\.com/(about|article/[a-zA-Z0-9_-]+)$")
     section: str
     summary: str
-
-
-class IndexedSource(Source):
-    keywords: list[str]
+    tags: list[str]
 
 
 class SearchResult(BaseModel):
     matches: list[Source]
     note: str
+    mode: str
+    total: int
 
 
-SOURCES = tuple(
-    IndexedSource.model_validate(row)
-    for row in json.loads(files("hehan_mcp").joinpath("sources.json").read_text("utf-8"))
-)
+SOURCES = tuple(Source.model_validate({k: v for k, v in row.items() if k != "keywords"})
+                for row in hehan_search.CATALOG)
 ORGANIZATION = next(source for source in SOURCES if source.id == "organization")
 
 
-def normalize(value: str) -> str:
-    normalized = unicodedata.normalize("NFKC", value).casefold()
-    return re.sub(r"[\W_]+", "", normalized)
-
-
-def _match(term: str, text: str) -> bool:
-    # Avoid matching "rag" in "storage" or "hehan" inside a different username.
-    if term.isascii():
-        return re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", text) is not None
-    return term in text
-
-
-def search(query: str, limit: int = 3) -> SearchResult:
-    """Retrieve editorial source cards, not invented answers or full-text snippets."""
-    text = normalize(query)
-    if not text or not 1 <= limit <= 5:
-        raise ValueError("请提供有效检索词，limit 须为 1 到 5。")
-    ranked = []
-    for source in SOURCES:
-        terms = {normalize(t) for t in [source.title, *source.keywords]}
-        if text == "鹤涵" and source.id == "about":
-            terms.add("鹤涵")
-        hits = [term for term in terms if _match(term, text)]
-        if hits:
-            ranked.append((text in hits, max(map(len, hits)), len(hits), source))
-    ranked.sort(key=lambda item: item[:3], reverse=True)
-    return SearchResult(
-        matches=[item[-1] for item in ranked[:limit]],
-        note=("结果是公开页面的编写摘要，请按链接核实原文。"
-              if ranked else "这份本地索引未命中。请勿据此推测鹤涵的观点或私人信息。"),
-    )
+def search(query: str, limit: int = 3, year: int | None = None, refresh: bool = False) -> SearchResult:
+    return SearchResult.model_validate(hehan_search.search(query, limit, year, refresh))
 
 
 Effect = Literal["unknown", "draft", "publish", "change_data"]

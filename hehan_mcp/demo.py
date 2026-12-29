@@ -31,7 +31,7 @@ SWAPPED = (
 
 
 async def run_demo(markdown: str | None = None) -> dict:
-    params = StdioServerParameters(command=sys.executable, args=["-m", "hehan_mcp.server"])
+    params = StdioServerParameters(command=sys.executable, args=["-m", "hehan_mcp.server", "--full"])
     cases = [
         ("identity", "search_hehan_articles", {"query": "鹤涵是谁？"}),
         ("history", "search_hehan_articles", {"query": "三年前怎么搭建数字分身？"}),
