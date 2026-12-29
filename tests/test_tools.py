@@ -102,7 +102,7 @@ class WireTests(unittest.TestCase):
         saved = Path(__file__).resolve().parents[1] / "examples/run.json"
         trace = asyncio.run(run_demo())
         self.assertEqual(trace, json.loads(saved.read_text("utf-8")))
-        self.assertEqual(len(trace["calls"]), 9)
+        self.assertEqual(len(trace["calls"]), 13)
         self.assertNotIn("keywords", trace["calls"][0]["result"]["matches"][0])
 
     def test_invalid_call_then_valid_call(self):
@@ -115,10 +115,14 @@ class WireTests(unittest.TestCase):
                 async with ClientSession(*streams) as session:
                     await session.initialize()
                     tools = (await session.list_tools()).tools
-                    self.assertEqual([tool.name for tool in tools], ["search_hehan_articles"])
+                    self.assertEqual({tool.name for tool in tools}, {
+                        "search_hehan_articles", "read_hehan_article", "plan_api_presales",
+                        "calculate_api_cost", "summarize_benchmark", "design_agent_task"})
                     for tool in tools:
                         self.assertTrue(tool.annotations.readOnlyHint)
-                        self.assertTrue(tool.annotations.openWorldHint)
+                        self.assertEqual(tool.annotations.openWorldHint,
+                                         tool.name in {"search_hehan_articles", "read_hehan_article"})
+                        self.assertIsNotNone(tool.outputSchema)
                     failed = await session.call_tool("search_hehan_articles", {"query": "数字分身", "limit": 0})
                     self.assertTrue(failed.isError)
                     ok = await session.call_tool("search_hehan_articles", {"query": "数字分身", "limit": 1})

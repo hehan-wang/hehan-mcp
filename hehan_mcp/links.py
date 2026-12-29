@@ -6,7 +6,8 @@ from urllib.parse import urlsplit
 
 from pydantic import BaseModel
 
-from .core import SOURCES, normalize
+from hehan_search import normalize
+from .core import SOURCES
 
 # Intentionally limited to simple, single-line links, not a full Markdown parser.
 LINK = re.compile(r"(?<!!)\[([^\[\]\n]{1,300})\]\((https?://[^\s()<>]+)\)", re.I)

@@ -37,6 +37,15 @@ async def run_demo(markdown: str | None = None) -> dict:
         ("history", "search_hehan_articles", {"query": "三年前怎么搭建数字分身？"}),
         ("method", "search_hehan_articles", {"query": "从岗位到任务"}),
         ("no_match", "search_hehan_articles", {"query": "鹤涵的客户名单"}),
+        ("cost", "calculate_api_cost", {"scenario": {
+            "currency": "CNY", "daily_requests": 1000, "input_tokens": 1200, "output_tokens": 300,
+            "models": [{"name": "Demo-A", "input_per_million": 2, "output_per_million": 6}]}}),
+        ("benchmark", "summarize_benchmark", {"samples": [
+            {"ok": True, "latency_ms": 800, "ttft_ms": 200}, {"ok": False, "latency_ms": 120, "error": "http_429"}]}),
+        ("task", "design_agent_task", {"task": {"goal": "复测接口超时问题"}}),
+        ("presales", "plan_api_presales", {"case": {"scenario": "coding", "models": [
+            {"name": "Demo-A", "usage": 12000000, "unit": "tokens", "period": "month"},
+            {"name": "Demo-B"}]}}),
         ("goal_only", "review_agent_task", {"task": {"goal": GOAL, "effect": "draft"}}),
         ("brief", "review_agent_task", {"task": BRIEF}),
         ("publish", "review_agent_task", {"task": {**BRIEF, "effect": "publish"}}),

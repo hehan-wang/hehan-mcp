@@ -3,6 +3,11 @@
   "protocol": "2025-11-25",
   "tools": [
     "search_hehan_articles",
+    "read_hehan_article",
+    "calculate_api_cost",
+    "summarize_benchmark",
+    "design_agent_task",
+    "plan_api_presales",
     "review_agent_task",
     "check_hehan_links"
   ],
@@ -128,6 +133,201 @@
         "note": "未命中，请换关键词。不要据此推测作者观点或私人信息。",
         "mode": "snapshot",
         "total": 0
+      }
+    },
+    {
+      "case": "cost",
+      "tool": "calculate_api_cost",
+      "arguments": {
+        "scenario": {
+          "currency": "CNY",
+          "daily_requests": 1000,
+          "input_tokens": 1200,
+          "output_tokens": 300,
+          "models": [
+            {
+              "name": "Demo-A",
+              "input_per_million": 2,
+              "output_per_million": 6
+            }
+          ]
+        }
+      },
+      "result": {
+        "currency": "CNY",
+        "days": 30,
+        "daily_requests": 1000.0,
+        "monthly_requests": 30000.0,
+        "monthly_input_tokens": 36000000.0,
+        "monthly_output_tokens": 9000000.0,
+        "models": [
+          {
+            "name": "Demo-A",
+            "cost_per_request": 0.0042,
+            "daily_cost": 4.2,
+            "monthly_cost": 126.0,
+            "monthly_breakdown": {
+              "uncached_input": 72.0,
+              "cache_read": 0.0,
+              "cache_write": 0.0,
+              "output": 54.0
+            },
+            "monthly_cost_without_cache": 126.0,
+            "monthly_cache_savings": 0.0
+          }
+        ],
+        "note": "各模型按同一批全部请求独立估算，请勿相加。混合路由另列。仅含所填 Token 费用，非正式报价。"
+      }
+    },
+    {
+      "case": "benchmark",
+      "tool": "summarize_benchmark",
+      "arguments": {
+        "samples": [
+          {
+            "ok": true,
+            "latency_ms": 800,
+            "ttft_ms": 200
+          },
+          {
+            "ok": false,
+            "latency_ms": 120,
+            "error": "http_429"
+          }
+        ]
+      },
+      "result": {
+        "requests": 2,
+        "successes": 1,
+        "success_rate": 0.5,
+        "errors": {
+          "http_429": 1
+        },
+        "latency_ms": {
+          "n": 1,
+          "p50": 800.0,
+          "p95": 800.0,
+          "p99": 800.0
+        },
+        "ttft_ms": {
+          "n": 1,
+          "p50": 200.0,
+          "p95": 200.0,
+          "p99": 200.0
+        },
+        "prompt_tokens": {
+          "n": 0,
+          "sum": null
+        },
+        "completion_tokens": {
+          "n": 0,
+          "sum": null
+        },
+        "end_to_end_output_tokens_per_second": null,
+        "note": "延迟和用量只统计成功且有对应值的请求。小样本的尾延迟和成功率不能推算 SLA。"
+      }
+    },
+    {
+      "case": "task",
+      "tool": "design_agent_task",
+      "arguments": {
+        "task": {
+          "goal": "复测接口超时问题"
+        }
+      },
+      "result": {
+        "decision": "clarify",
+        "missing": [
+          {
+            "field": "inputs",
+            "question": "可以使用哪些材料？哪些数据不能交给 AI？"
+          },
+          {
+            "field": "deliverable",
+            "question": "最终交什么，交给谁？"
+          },
+          {
+            "field": "acceptance",
+            "question": "验收人能按什么条件判断交付物合格？"
+          },
+          {
+            "field": "owner",
+            "question": "谁负责最终验收？"
+          },
+          {
+            "field": "stop_when",
+            "question": "遇到什么情况要停止并交还给人？"
+          },
+          {
+            "field": "effect",
+            "question": "只交草稿，还是要发布或修改数据？"
+          }
+        ],
+        "next_step": "向委托人确认缺项后再检查，未明确的内容不要代填。",
+        "template": "api_retest",
+        "work_order": "## 复测接口超时问题\n- 可用材料和限制　待确认\n- 交付物　待确认\n- 验收标准　待确认\n- 验收人　待确认\n- 停止条件　待确认\n- 操作范围　待确认\n\n### 建议步骤（待核对）\n\n1. 固定授权范围、模型版本、请求参数和脱敏样例，列出可比较的基线。\n2. 对照已获授权的测试记录，按模型和样例列出结果、错误类别、延迟和缺失数据。\n3. 逐项比对约定阈值，区分通过、失败和证据不足，保留复现步骤。\n\n**交接**　向委托人确认缺项后再检查，未明确的内容不要代填。",
+        "suggested_checks": {
+          "acceptance": "测试范围、样例数、成功率和延迟均可回查。缺少原始证据的项目单列。",
+          "stop_when": "需要密钥、真实调用、扩大测试范围或出现与预期不符的扣费时交还负责人。"
+        },
+        "limit": "仅检查字段、常见占位词和声明的动作，无法验证填报真实性、文字质量或实际授权。"
+      }
+    },
+    {
+      "case": "presales",
+      "tool": "plan_api_presales",
+      "arguments": {
+        "case": {
+          "scenario": "coding",
+          "models": [
+            {
+              "name": "Demo-A",
+              "usage": 12000000,
+              "unit": "tokens",
+              "period": "month"
+            },
+            {
+              "name": "Demo-B"
+            }
+          ]
+        }
+      },
+      "result": {
+        "stage": "intake",
+        "missing": [
+          "models[1].usage",
+          "models[1].unit",
+          "models[1].period"
+        ],
+        "customer_reply": "Demo-B 每天或每月大概会用多少 tokens 或请求次数？估算即可。",
+        "internal": {
+          "models": [
+            {
+              "name": "Demo-A",
+              "scenario": "coding",
+              "usage": 12000000,
+              "unit": "tokens",
+              "period": "month",
+              "test_status": "not_started",
+              "check": "用真实仓库的脱敏任务验证工具调用、长上下文和补丁能否通过测试。",
+              "review": "未匹配本地规则，人工核实平台分组与阶梯。"
+            },
+            {
+              "name": "Demo-B",
+              "scenario": "coding",
+              "usage": null,
+              "unit": "",
+              "period": "",
+              "test_status": "not_started",
+              "check": "用真实仓库的脱敏任务验证工具调用、长上下文和补丁能否通过测试。",
+              "review": "未匹配本地规则，人工核实平台分组与阶梯。"
+            }
+          ],
+          "next_actions": [
+            "合并本轮补充的信息，只追问仍缺的项目。"
+          ],
+          "notice": "仅供内部复核，未发消息、报价、开通账号或提交合同。"
+        }
       }
     },
     {

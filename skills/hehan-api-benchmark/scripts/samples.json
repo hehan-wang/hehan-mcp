@@ -1,0 +1,6 @@
+[
+  {"ok":true, "latency_ms":800, "ttft_ms":200, "prompt_tokens":20, "completion_tokens":15},
+  {"ok":true, "latency_ms":1000, "ttft_ms":260, "prompt_tokens":20, "completion_tokens":15},
+  {"ok":true, "latency_ms":1200, "ttft_ms":390},
+  {"ok":false, "latency_ms":100, "error":"http_429"}
+]

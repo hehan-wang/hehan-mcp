@@ -10,3 +10,7 @@ dist/
 .env
 .env.*
 .DS_Store
+# Local presales files belong outside this public repository.
+.private/
+*.private.json
+presales-rules.json

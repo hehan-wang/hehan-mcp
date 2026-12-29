@@ -1,0 +1,7 @@
+{
+  "scenario": "coding",
+  "models": [
+    {"name": "Demo-A", "usage": 12000000, "unit": "tokens", "period": "month"},
+    {"name": "Demo-B", "usage": 30000, "unit": "requests", "period": "day"}
+  ]
+}

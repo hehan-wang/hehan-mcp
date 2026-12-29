@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hehan-mcp"
-version = "0.2.0"
-description = "Read-only MCP tools for Hehan's public writing and agent task handoffs"
+version = "0.3.0"
+description = "Hehan Skills for public articles, API cost and benchmarks, task design and presales"
 requires-python = ">=3.11"
 readme = "README.md"
 dependencies = ["mcp==1.29.0", "pydantic>=2.11,<3"]
@@ -13,12 +13,25 @@ dependencies = ["mcp==1.29.0", "pydantic>=2.11,<3"]
 [project.scripts]
 hehan-mcp = "hehan_mcp.server:main"
 hehan-search = "hehan_search:main"
+hehan-read = "hehan_read.reader:main"
+hehan-presales = "hehan_presales.presales:main"
+hehan-api-cost = "hehan_cost.cost:main"
+hehan-api-benchmark = "hehan_benchmark.benchmark:main"
+hehan-task-design = "hehan_task.task_design:main"
 hehan-mcp-full = "hehan_mcp.server:full"
 hehan-mcp-demo = "hehan_mcp.demo:main"
 
 [tool.setuptools]
-packages = ["hehan_mcp", "hehan_search"]
-package-dir = {hehan_search = "skills/hehan-search/scripts/hehan_search"}
+packages = ["hehan_mcp", "hehan_search", "hehan_read", "hehan_presales", "hehan_cost", "hehan_task", "hehan_benchmark"]
+
+[tool.setuptools.package-dir]
+hehan_search = "skills/hehan-search/scripts/hehan_search"
+hehan_read = "skills/hehan-read/scripts"
+hehan_presales = "skills/hehan-presales/scripts"
+hehan_cost = "skills/hehan-api-cost/scripts"
+hehan_task = "skills/hehan-task-design/scripts"
+hehan_benchmark = "skills/hehan-api-benchmark/scripts"
 
 [tool.setuptools.package-data]
 hehan_search = ["catalog.json"]
+hehan_benchmark = ["samples.json"]

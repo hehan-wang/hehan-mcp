@@ -1,0 +1,32 @@
+{
+  "routes": [
+    {
+      "scenario": "coding", "model": "Demo-A", "group": "虚构编程组 A",
+      "unit": "tokens", "period": "month",
+      "tiers": [
+        {"min": 0, "name": "演示一档", "price": "10 演示点/百万 tokens"},
+        {"min": 10000000, "name": "演示二档", "price": "8 演示点/百万 tokens"}
+      ]
+    },
+    {
+      "scenario": "coding", "model": "Demo-B", "group": "虚构编程组 B",
+      "unit": "requests", "period": "day",
+      "tiers": [{"min": 0, "name": "演示按次档", "price": "1 演示点/次"}]
+    },
+    {
+      "scenario": "chat", "model": "Demo-A", "group": "虚构聊天组 A",
+      "unit": "tokens", "period": "month",
+      "tiers": [{"min": 0, "name": "演示聊天档"}]
+    },
+    {
+      "scenario": "distillation", "model": "Demo-A", "group": "虚构批处理组 A",
+      "unit": "tokens", "period": "month",
+      "tiers": [{"min": 0, "name": "演示批量档"}]
+    },
+    {
+      "scenario": "relay", "model": "Demo-A", "group": "虚构转供组 A",
+      "unit": "tokens", "period": "month",
+      "tiers": [{"min": 0, "name": "演示转供档"}]
+    }
+  ]
+}
